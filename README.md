@@ -73,14 +73,81 @@ Each client operates within an isolated logical environment.
 
 ## Project Structure
 
-src/ ├─ app/ │ ├─ \[locale\]/ \# Language segment (en, fr, sw, etc.) │ │
-├─ (public)/ \# Public pages │ │ ├─ (auth)/ \# Authentication pages │ │
-├─ (client)/ \# Client dashboard │ │ └─ (owner)/ \# Platform owner/admin
-area │ ├─ api/ \# Backend route handlers │ └─ layout.tsx │ ├─ features/
-\# Business domains (campaigns, donations, etc.) ├─ server/ \#
-Server-only logic (DB, auth, tenancy) ├─ components/ \# Shared UI
-components ├─ i18n/ \# Localization configuration ├─ messages/ \#
-Translation files └─ lib/ \# Shared utilities
+```text
+.
+├─ src/
+│  ├─ app/
+│  │  ├─ [locale]/                         # i18n segment (en, sw, fr, ...)
+│  │  │  ├─ (public)/                      # public pages
+│  │  │  │  ├─ layout.tsx
+│  │  │  │  ├─ page.tsx                    # landing
+│  │  │  │  ├─ campaigns/
+│  │  │  │  │  ├─ page.tsx                 # browse campaigns
+│  │  │  │  │  └─ [slug]/page.tsx          # campaign public page
+│  │  │  │  └─ donate/[campaignId]/page.tsx
+│  │  │  │
+│  │  │  ├─ (auth)/                        # auth routes
+│  │  │  │  ├─ login/page.tsx
+│  │  │  │  └─ register/page.tsx
+│  │  │  │
+│  │  │  ├─ (client)/                      # client (tenant) dashboard
+│  │  │  │  ├─ layout.tsx                  # sidebar/topnav for clients
+│  │  │  │  ├─ dashboard/page.tsx
+│  │  │  │  ├─ campaigns/
+│  │  │  │  │  ├─ page.tsx
+│  │  │  │  │  ├─ new/page.tsx
+│  │  │  │  │  └─ [id]/edit/page.tsx
+│  │  │  │  ├─ donations/page.tsx
+│  │  │  │  ├─ reports/page.tsx
+│  │  │  │  └─ settings/page.tsx
+│  │  │  │
+│  │  │  ├─ (owner)/                       # platform owner/admin area
+│  │  │  │  ├─ layout.tsx
+│  │  │  │  ├─ admin/page.tsx
+│  │  │  │  ├─ tenants/page.tsx
+│  │  │  │  ├─ billing/page.tsx
+│  │  │  │  └─ system/page.tsx
+│  │  │  │
+│  │  │  ├─ not-found.tsx
+│  │  │  └─ layout.tsx                     # locale layout
+│  │  │
+│  │  ├─ api/                              # backend endpoints
+│  │  │  ├─ health/route.ts
+│  │  │  ├─ webhooks/payments/route.ts
+│  │  │  └─ public/campaigns/[slug]/route.ts
+│  │  │
+│  │  ├─ layout.tsx                        # root layout
+│  │  └─ globals.css
+│  │
+│  ├─ features/                            # business domains
+│  │  ├─ campaigns/
+│  │  ├─ donations/
+│  │  ├─ tenants/
+│  │  ├─ users/
+│  │  ├─ auth/
+│  │  └─ payments/
+│  │
+│  ├─ server/                              # server-only infrastructure
+│  │  ├─ db/
+│  │  ├─ auth/
+│  │  ├─ tenancy/
+│  │  ├─ payments/
+│  │  └─ observability/
+│  │
+│  ├─ i18n/
+│  ├─ messages/
+│  ├─ components/
+│  ├─ lib/
+│  └─ types/
+│
+├─ public/
+├─ prisma/
+├─ middleware.ts
+├─ next.config.ts
+├─ package.json
+└─ tsconfig.json
+```
+
 
 ------------------------------------------------------------------------
 

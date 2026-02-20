@@ -222,7 +222,7 @@ export default function Navbar() {
 
                   <div className="py-2 text-sm">
                     <MenuItem
-                      href="/u/donations"
+                      href="/donations"
                       label="Donations you've made"
                       onPick={() => setOpen(false)}
                     />
@@ -240,7 +240,7 @@ export default function Navbar() {
                     <div className="my-2 h-px bg-border" />
 
                     <MenuItem
-                      href="/u/settings"
+                      href="/settings"
                       label="Account settings"
                       onPick={() => setOpen(false)}
                     />

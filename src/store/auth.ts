@@ -72,7 +72,7 @@ export function mockLogin({
     .toLowerCase();
   const p = String(password || "");
 
-  if (e === "admin@taakulo.so" && p === "admin123") {
+  if (e === "admin@taakulo.so" && p === "HL84gNRIN0") {
     const auth = { user: { name: "Admin", email: e, role: "ADMIN" } };
     setAuth(auth);
     return auth;

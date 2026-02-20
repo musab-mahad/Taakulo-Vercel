@@ -39,7 +39,7 @@ export default function DonationSidebarCard({
 
   function handleDonate() {
     if (!fundraiser?.id) return;
-    router.push(`/${locale}/fundraisers/${fundraiser.id}/donate`);
+    router.push(`/fundraisers/${fundraiser.id}/donate`);
   }
 
   return (

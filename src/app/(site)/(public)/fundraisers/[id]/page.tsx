@@ -144,7 +144,7 @@ export default function FundraiserViewPage() {
       <FundraiserTopBar
         onManage={() => {
           if (!canManage) return;
-          router.push(`/${locale}/v2/o/fundraisers/${fundraiser.id}/manage`);
+          router.push(`/o/fundraisers/${fundraiser.id}/manage`);
         }}
       />
 

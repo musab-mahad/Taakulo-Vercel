@@ -44,14 +44,13 @@ export default function LoginPage() {
 
   return (
     <section className="min-h-[calc(100dvh-100px)]">
-      <div className="grid min-h-[calc(100dvh-84px)] place-items-center px-4 lg:px-6">
+      <div className="grid md:min-h-[calc(100dvh-50px)] place-items-center px-4 lg:px-6">
         {/* Soft page bg */}
-        <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-primary-50 via-bg to-bg" />
-        <div className="pointer-events-none fixed inset-x-0 top-[-120px] -z-10 mx-auto h-[340px] w-[340px] rounded-full bg-primary/10 blur-3xl" />
-
+        <div className="pointer-events-none fixed inset-0 -z-10  from-primary-50 via-bg to-bg" />
+        <div className="pointer-events-none fixed inset-x-0 top-[-120px] -z-10 mx-auto h-[340px] w-[340px] rounded-full bg-surface " />
         <div className="w-full lg:max-w-md">
           {/* Card */}
-          <div className="rounded-[28px] bg-surface shadow-none lg:shadow-sm lg:border lg:border-border">
+          <div className="lg:rounded-[28px] bg-surface shadow-none lg:shadow-sm lg:border lg:border-border">
             <div className="py-5 lg:px-8 lg:pb-8 lg:pt-10">
               <h1 className="text-center text-2xl lg:text-3xl font-semibold tracking-tight">
                 Welcome Back
@@ -68,8 +67,11 @@ export default function LoginPage() {
 
               <form onSubmit={onSubmit} className="mt-4 space-y-3 lg:space-y-5">
                 {/* Email */}
+                {/* Email */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold">Email Address</label>
+                  <label className="text-sm font-semibold">
+                    Email Address <span className="text-red-500">*</span>
+                  </label>
                   <div className="relative">
                     <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
                     <input
@@ -77,6 +79,8 @@ export default function LoginPage() {
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="name@company.com"
                       autoComplete="email"
+                      required
+                      aria-required="true"
                       className="h-14 w-full rounded-2xl border border-border bg-bg pl-11 pr-4 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                     />
                   </div>
@@ -84,7 +88,9 @@ export default function LoginPage() {
 
                 {/* Password */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold">Password</label>
+                  <label className="text-sm font-semibold">
+                    Password <span className="text-red-500">*</span>
+                  </label>
                   <div className="relative">
                     <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
                     <input
@@ -93,6 +99,8 @@ export default function LoginPage() {
                       placeholder="Enter your password"
                       type={show ? "text" : "password"}
                       autoComplete="current-password"
+                      required
+                      aria-required="true"
                       className="h-14 w-full rounded-2xl border border-border bg-bg pl-11 pr-12 text-sm outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/15"
                     />
                     <button

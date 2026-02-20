@@ -56,7 +56,7 @@ export default function PricingPage() {
     () => [
       {
         q: "Are there any hidden fees?",
-        a: "Absolutely not. Our 2.5% fee is clearly stated. The only other cost is the standard payment processing fee from providers like Stripe or PayPal (varies by region and method). No setup fees, no monthly fees.",
+        a: "Absolutely not. Our 3% fee is clearly stated. The only other cost is the standard payment processing fee from providers like Stripe or PayPal (varies by region and method). No setup fees, no monthly fees.",
       },
       {
         q: "How do payment processing fees work?",
@@ -105,7 +105,7 @@ export default function PricingPage() {
 
                   <div className="mt-4 flex items-end gap-2">
                     <div className="text-5xl font-extrabold tracking-tight leading-none text-fg md:text-6xl">
-                      2.5%
+                      3%
                     </div>
                     <div className="pb-1 text-sm font-semibold text-fg-muted">
                       Platform Fee

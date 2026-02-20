@@ -3,20 +3,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import FundraiserCard from "@/components/home/FundraiserCard";
-
 import { getPublicFundraisers } from "@/store/fundraisers.store";
 
 export default function DiscoverFundraisers() {
   const [list, setList] = useState<any[]>([]);
 
   useEffect(() => {
-    setList(getPublicFundraisers());
+    setList(getPublicFundraisers().slice(0, 9)); // ✅ max 9 items
   }, []);
 
   if (list.length === 0) return null;
-
-  const big = list[0];
-  const rest = list.slice(1, 5);
 
   return (
     <section>
@@ -24,18 +20,12 @@ export default function DiscoverFundraisers() {
         Discover Fundraisers
       </h2>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.2fr_1fr]">
-        <Link href={`/fundraisers/${big.id}`} className="block">
-          <FundraiserCard size="lg" item={mapToCard(big)} />
-        </Link>
-
-        <div className="grid gap-6 sm:grid-cols-2">
-          {rest.map((x) => (
-            <Link key={x.id} href={`/fundraisers/${x.id}`} className="block">
-              <FundraiserCard item={mapToCard(x)} />
-            </Link>
-          ))}
-        </div>
+      <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {list.map((x) => (
+          <Link key={x.id} href={`/fundraisers/${x.id}`} className="block">
+            <FundraiserCard item={mapToCard(x)} />
+          </Link>
+        ))}
       </div>
     </section>
   );

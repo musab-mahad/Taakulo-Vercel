@@ -66,8 +66,8 @@ export default function SignupPage() {
     <section className="min-h-[calc(100dvh-84px)]">
       <div className="grid min-h-[calc(100dvh-84px)] place-items-center px-4 lg:px-6">
         {/* Soft page bg */}
-        <div className="pointer-events-none fixed inset-0 -z-10 bg-gradient-to-b from-primary-50 via-bg to-bg" />
-        <div className="pointer-events-none fixed inset-x-0 top-[-120px] -z-10 mx-auto h-[340px] w-[340px] rounded-full bg-primary/10 blur-3xl" />
+        <div className="pointer-events-none fixed inset-0 -z-10   bg-surface" />
+        <div className="pointer-events-none fixed inset-x-0 top-[-120px] -z-10 mx-auto h-[340px] w-[340px] rounded-full bg-surface " />
 
         <div className="w-full lg:max-w-md">
           <div className="rounded-[28px] bg-surface shadow-none lg:shadow-sm lg:border lg:border-border">
@@ -125,7 +125,9 @@ export default function SignupPage() {
 
                 {/* Full name */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold">Full Name</label>
+                  <label className="text-sm font-semibold">
+                    Full Name <span className="text-red-500">*</span>
+                  </label>
                   <div className="relative">
                     <User className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
                     <input
@@ -140,7 +142,9 @@ export default function SignupPage() {
 
                 {/* Email */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold">Email Address</label>
+                  <label className="text-sm font-semibold">
+                    Email Address <span className="text-red-500">*</span>
+                  </label>
                   <div className="relative">
                     <Mail className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
                     <input
@@ -155,7 +159,9 @@ export default function SignupPage() {
 
                 {/* Password */}
                 <div className="space-y-2">
-                  <label className="text-sm font-semibold">Password</label>
+                  <label className="text-sm font-semibold">
+                    Password <span className="text-red-500">*</span>
+                  </label>
                   <div className="relative">
                     <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />
                     <input
@@ -184,7 +190,7 @@ export default function SignupPage() {
                 {/* Confirm */}
                 <div className="space-y-2">
                   <label className="text-sm font-semibold">
-                    Confirm Password
+                    Confirm Password <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
                     <Lock className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-fg-muted" />

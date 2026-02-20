@@ -1,7 +1,4 @@
-import {
-  patchFundraiser,
-  getPublicFundraiserById,
-} from "./fundraisers.store.js";
+import { patchFundraiser, getPublicFundraiserById } from "./fundraisers.store";
 
 const KEY = "taakulo_donations_v1";
 const EVT = "taakulo_donations_changed_v1";

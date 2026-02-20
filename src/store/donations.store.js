@@ -3,7 +3,7 @@ import { patchFundraiser, getPublicFundraiserById } from "./fundraisers.store";
 const KEY = "taakulo_donations_v1";
 const EVT = "taakulo_donations_changed_v1";
 
-const SERVICE_FEE_RATE = 0.05;
+const PROCESSING_FEE_RATE = 0.03;
 
 function safeParse(json, fallback) {
   try {
@@ -36,16 +36,16 @@ export function createDonation(payload) {
     .trim()
     .toLowerCase();
 
-  const serviceFeeUsd = donationAmount * SERVICE_FEE_RATE;
+  const processingFeeUsd = donationAmount * PROCESSING_FEE_RATE;
 
   // ✅ what fundraiser actually receives
   const netToFundraiserUsd = coverFee
     ? donationAmount
-    : Math.max(0, donationAmount - serviceFeeUsd);
+    : Math.max(0, donationAmount - processingFeeUsd);
 
   // ✅ what donor pays today
   const totalPaidUsd = coverFee
-    ? donationAmount + tipUsd + serviceFeeUsd
+    ? donationAmount + tipUsd + processingFeeUsd
     : donationAmount + tipUsd;
 
   const donation = {
@@ -59,7 +59,7 @@ export function createDonation(payload) {
     amountUsd: donationAmount,
     tipUsd,
     coverFee,
-    serviceFeeUsd,
+    processingFeeUsd,
     netToFundraiserUsd,
     totalPaidUsd,
 

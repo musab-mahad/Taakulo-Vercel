@@ -12,7 +12,27 @@ const money = (n: number) =>
   new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(
     Number(n || 0),
   );
+const PROCESSING_FEE_RATE = 0.03;
 
+function getProcessingFee(d: any) {
+  // prefer stored value if exists
+  const direct =
+    d?.processingFeeUsd ??
+    d?.processingFeeUsd ?? // old key
+    d?.feeUsd;
+
+  if (direct != null && !Number.isNaN(Number(direct))) return Number(direct);
+
+  // fallback compute: if you stored totalPaidUsd, derive it
+  const amount = Number(d?.amountUsd || 0);
+  const total = Number(d?.totalPaidUsd || 0);
+
+  // if donor paid fee (coverFee), total should be amount + fee
+  if (total > 0 && total >= amount) return Math.max(0, total - amount);
+
+  // else fee is 3% of amount (deducted from fundraiser side)
+  return amount * PROCESSING_FEE_RATE;
+}
 function SuccessAnim() {
   return (
     <div className="relative grid place-items-center">
@@ -117,14 +137,11 @@ export default function DonateStatusPage() {
                   <span>Donation</span>
                   <span className="text-fg">{money(donation.amountUsd)}</span>
                 </div>
+
                 <div className="flex items-center justify-between text-fg-muted">
-                  <span>Tip</span>
-                  <span className="text-fg">{money(donation.tipUsd)}</span>
-                </div>
-                <div className="flex items-center justify-between text-fg-muted">
-                  <span>Service fee (5%)</span>
+                  <span>Processing fee (3%)</span>
                   <span className="text-fg">
-                    {money(donation.serviceFeeUsd)}
+                    {money(getProcessingFee(donation))}
                   </span>
                 </div>
 

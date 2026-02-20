@@ -12,7 +12,7 @@ import { getAuth } from "@/store/auth";
 
 import { IconWaafiPay } from "@/components/donations/PaymentMethodIcons";
 
-const SERVICE_FEE_RATE = 0.03;
+const PROCESSING_FEE_RATE = 0.03;
 
 type Method = "WAAFI";
 
@@ -24,14 +24,14 @@ const money = (n: number) =>
 
 function calc({ amount, coverFee }: { amount: string; coverFee: boolean }) {
   const donationAmount = Math.max(0, Number(amount || 0));
-  const serviceFee = donationAmount * SERVICE_FEE_RATE;
+  const processingFee = donationAmount * PROCESSING_FEE_RATE;
 
-  const donorPays = coverFee ? donationAmount + serviceFee : donationAmount;
+  const donorPays = coverFee ? donationAmount + processingFee : donationAmount;
   const netToFundraiser = coverFee
     ? donationAmount
-    : Math.max(0, donationAmount - serviceFee);
+    : Math.max(0, donationAmount - processingFee);
 
-  return { donationAmount, serviceFee, donorPays, netToFundraiser };
+  return { donationAmount, processingFee, donorPays, netToFundraiser };
 }
 
 export default function DonateStartPage() {
@@ -156,8 +156,8 @@ export default function DonateStartPage() {
             </div>
 
             <div className="mt-2 text-xs text-fg-muted">
-              Service fee is <span className="font-semibold">3%</span>. If you
-              don’t tick “Add transaction fee”, it will be deducted from the
+              Processing fee is <span className="font-semibold">3%</span>. If
+              you don’t tick “Add transaction fee”, it will be deducted from the
               donation amount.
             </div>
           </div>
@@ -212,8 +212,8 @@ export default function DonateStartPage() {
               </div>
 
               <div className="flex items-center justify-between text-fg-muted">
-                <span>Service fee (3%)</span>
-                <span className="text-fg">{money(fees.serviceFee)}</span>
+                <span>Processing fee (3%)</span>
+                <span className="text-fg">{money(fees.processingFee)}</span>
               </div>
 
               <div className="mt-2 border-t border-border pt-3 flex items-center justify-between">

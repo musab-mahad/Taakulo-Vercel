@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Taakulo v2 theme tokens (Tailwind v4-style variables) */
+@theme {
+  --color-bg: rgb(var(--bg));
+  --color-muted: rgb(var(--muted));
+  --color-surface: rgb(var(--surface));
+
+  --color-fg: rgb(var(--fg));
+  --color-fg-muted: rgb(var(--fg-muted));
+
+  --color-primary: rgb(var(--primary));
+  --color-primary-50: rgb(var(--primary-50));
+  --color-primary-100: rgb(var(--primary-100));
+
+  --color-border: rgb(var(--border));
+
+  --color-brand-dark: rgb(var(--brand-dark));
+  --color-success: rgb(var(--success));
+  --color-danger: rgb(var(--danger));
+}
+
+:root {
+  --bg: 255 255 255;
+  --muted: 248 250 252;
+  --surface: 255 255 255;
+
+  --fg: 15 23 42;
+  --fg-muted: 100 116 139;
+
+  --primary: 2 169 92;
+  --primary-50: 236 253 245;
+  --primary-100: 209 250 229;
+
+  --border: 226 232 240;
+
+  --brand-dark: 1 45 25;
+
+  --success: 22 163 74;
+  --danger: 220 38 38;
+}
+
+html,
+body {
+  height: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--fg));
+}

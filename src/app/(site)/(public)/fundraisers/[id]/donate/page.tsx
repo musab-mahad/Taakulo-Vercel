@@ -154,12 +154,6 @@ export default function DonateStartPage() {
                 placeholder="5.00"
               />
             </div>
-
-            <div className="mt-2 text-xs text-fg-muted">
-              Processing fee is <span className="font-semibold">3%</span>. If
-              you don’t tick “Add transaction fee”, it will be deducted from the
-              donation amount.
-            </div>
           </div>
 
           {/* Payment method (moved up, Waafi only) */}
@@ -196,7 +190,7 @@ export default function DonateStartPage() {
                 onChange={(e) => setCoverFee(e.target.checked)}
                 className="h-4 w-4"
               />
-              Add transaction fee (pay extra so donation is not deducted)
+              Add processing fee
               <span className="ml-auto text-xs text-fg-muted">+3%</span>
             </label>
           </div>
